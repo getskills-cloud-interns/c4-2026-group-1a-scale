@@ -16,8 +16,8 @@ provider "aws" {
  
 variable "region"      { type = string }
 variable "group_name"  { type = string }
-variable "github_org"  { type = string }   # internship-cws-cloud
-variable "github_repo" { type = string }   # group1a-scale
+variable "github_org"  { type = string }   # getskills-cloud-interns
+variable "github_repo" { type = string }   # c4-2026-group-1a-scale
  
 # your own account number, looked up rather than typed
 data "aws_caller_identity" "me" {}
