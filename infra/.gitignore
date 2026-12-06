@@ -11,3 +11,4 @@
 
 # Allow the example file to be uploaded
 !example.tfvars
+!ci.tfvars

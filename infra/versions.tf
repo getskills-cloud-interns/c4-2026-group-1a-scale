@@ -1,13 +1,19 @@
 terraform {
   required_version = "~> 1.9"
-
+ 
+  backend "s3" {
+    bucket         = "group1a-tfstate-533595510871"   # YOUR bucket
+    key            = "infra/terraform.tfstate"
+    region         = "eu-west-1"
+    dynamodb_table = "group1a-tflock"                 # YOUR table
+    encrypt        = true
+  }
+ 
   required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 5.60"
-    }
+    aws = { source = "hashicorp/aws", version = "~> 5.60" }
   }
 }
+
 
 provider "aws" {
   region = var.region
