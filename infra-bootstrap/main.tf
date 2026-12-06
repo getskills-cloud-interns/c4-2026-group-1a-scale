@@ -1,4 +1,4 @@
-infra-bootstrap/main.tf — the top of the file
+#infra-bootstrap/main.tf — the top of the file
 terraform {
   required_version = "~> 1.9"
   required_providers {
@@ -21,7 +21,7 @@ variable "github_repo" { type = string }   # group1a-scale
  
 # your own account number, looked up rather than typed
 data "aws_caller_identity" "me" {}
-infra-bootstrap/main.tf — the state backend
+#infra-bootstrap/main.tf — the state backend
 # S3 bucket names must be globally unique across all of AWS,
 # which is why the account number is in it.
 resource "aws_s3_bucket" "state" {
