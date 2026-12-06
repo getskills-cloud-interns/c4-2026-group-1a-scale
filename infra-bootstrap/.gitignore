@@ -1,0 +1,13 @@
+
+# Terraform state files - NEVER upload these
+*.tfstate
+*.tfstate.*
+
+# Terraform working directory
+.terraform/
+
+# Terraform variable files - protect passwords
+*.tfvars
+
+# Allow the example file to be uploaded
+!example.tfvars
