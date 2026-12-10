@@ -67,8 +67,9 @@ resource "aws_iam_openid_connect_provider" "github" {
   thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1"]
 }
 
+# add to infra-bootstrap/main.tf
 locals {
-  repo = "getskills-cloud-interns/c4-2026-group-1a-scale.git"
+  repo = "getskills-cloud-interns/c4-2026-group-1a-scale"
 }
 
 data "aws_iam_policy_document" "plan_trust" {
@@ -106,6 +107,7 @@ resource "aws_iam_role_policy_attachment" "plan_readonly" {
   policy_arn = "arn:aws:iam::aws:policy/ReadOnlyAccess"
 }
 
+#The deploy role
 data "aws_iam_policy_document" "deploy_trust" {
   statement {
     effect  = "Allow"
