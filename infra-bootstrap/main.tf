@@ -69,7 +69,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 
 # add to infra-bootstrap/main.tf
 locals {
-  repo = "${var.github_org}/${var.github_repo}"
+  repo = "${var.github_org}@${var.github_org_id}/${var.github_repo}@${var.github_repo_id}"
 }
 
 data "aws_iam_policy_document" "plan_trust" {
