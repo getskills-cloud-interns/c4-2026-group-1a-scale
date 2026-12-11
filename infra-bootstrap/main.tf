@@ -69,7 +69,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 
 # add to infra-bootstrap/main.tf
 locals {
-  repo = "getskills-cloud-interns/c4-2026-group-1a-scale"
+  repo = "${var.github_org}/${var.github_repo}"
 }
 
 data "aws_iam_policy_document" "plan_trust" {
