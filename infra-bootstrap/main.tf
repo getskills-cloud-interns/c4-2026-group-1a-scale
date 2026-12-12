@@ -73,7 +73,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 locals {
    repo = "${var.github_org}@${var.github_org_id}/${var.github_repo}@${var.github_repo_id}"
  }
-#try
+
 # locals {
 #   repo = "getskills-cloud-interns/c4-2026-group-1a-scale"
 # }
