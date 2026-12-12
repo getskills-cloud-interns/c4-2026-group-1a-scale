@@ -73,7 +73,7 @@ resource "aws_iam_openid_connect_provider" "github" {
 # }repo:getskills-cloud-interns/c4-2026-group-1a-scale:pull_request
 #try
 locals {
-  repo = "getskills-cloud-interns/c4-2026-group-1a-scale:pull_request"
+  repo = "getskills-cloud-interns/c4-2026-group-1a-scale"
 }
 data "aws_iam_policy_document" "plan_trust" {
   statement {
