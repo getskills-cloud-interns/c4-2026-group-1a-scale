@@ -76,7 +76,7 @@ resource "aws_ecs_service" "web" {
   task_definition = aws_ecs_task_definition.web.arn
   desired_count   = 2
   launch_type     = "FARGATE"
-
+  #check this again
    # Allow replacement tasks time to start
   health_check_grace_period_seconds = 60
 
