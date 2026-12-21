@@ -74,8 +74,21 @@ resource "aws_ecs_service" "web" {
   name            = "${var.group_name}-svc"
   cluster         = aws_ecs_cluster.main.id
   task_definition = aws_ecs_task_definition.web.arn
-  desired_count   = 1
+  desired_count   = 2
   launch_type     = "FARGATE"
+  #check this again
+   # Allow replacement tasks time to start
+  health_check_grace_period_seconds = 60
+
+  # Rolling deployment settings
+  deployment_minimum_healthy_percent = 100
+  deployment_maximum_percent         = 200
+
+  # Automatically roll back failed deployments
+  deployment_circuit_breaker {
+    enable   = true
+    rollback = true
+  }
 
   network_configuration {
     subnets          = data.aws_subnets.default.ids
