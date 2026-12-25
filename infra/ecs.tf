@@ -1,6 +1,7 @@
 data "aws_iam_policy_document" "ecs_assume" {
   statement {
     actions = ["sts:AssumeRole"]
+
     principals {
       type        = "Service"
       identifiers = ["ecs-tasks.amazonaws.com"]
@@ -48,9 +49,10 @@ resource "aws_ecs_task_definition" "web" {
 
     environment = [
       { name = "APP_VERSION", value = var.image_tag },
-      { name  = "DATABASE_URL",
+      {
+        name  = "DATABASE_URL"
         value = "postgresql://tasks:${var.db_password}@${aws_db_instance.tasks.address}:5432/tasks"
-      }
+      },
     ]
 
     logConfiguration = {
@@ -77,16 +79,16 @@ resource "aws_ecs_service" "web" {
   desired_count   = var.desired_count # variable, not a hardcoded 2
   launch_type     = "FARGATE"
 
-  health_check_grace_period_seconds = 60 # ignore health checks for the
-                                         # first 60s after a task starts
+  # ignore health checks for the first 60s after a task starts
+  health_check_grace_period_seconds = 60
 
   deployment_minimum_healthy_percent = 100 # never go below the current count
-  deployment_maximum_percent = 200 # may temporarily run double
+  deployment_maximum_percent         = 200 # may temporarily run double
+
   deployment_circuit_breaker {
-    enable = true
-    rollback = true # a deployment that never goes healthy is
-                    # automatically rolled back 
-  } 
+    enable   = true
+    rollback = true # a deployment that never goes healthy is automatically rolled back
+  }
 
   network_configuration {
     subnets          = data.aws_subnets.default.ids
