@@ -21,11 +21,7 @@ resource "aws_appautoscaling_policy" "requests" {
 
     predefined_metric_specification {
       predefined_metric_type = "ALBRequestCountPerTarget"
-      # the ALB and target group, in the form AWS expects
-      resource_label = join("/", [
-        split("/", aws_lb.web.arn_suffix)[1],
-        aws_lb_target_group.web.arn_suffix,
-      ])
+      resource_label         = "${aws_lb.web.arn_suffix}/${aws_lb_target_group.web.arn_suffix}"
     }
   }
 }
