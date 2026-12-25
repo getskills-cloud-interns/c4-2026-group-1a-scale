@@ -25,3 +25,12 @@ variable "db_password" {
   type        = string
   sensitive   = true
 }
+
+variable "desired_count" {
+  type    = number
+  default = 2
+  validation {
+    condition     = var.desired_count >= 2
+    error_message = "Use at least 2 tasks to survive an AZ failure."
+  }
+}
