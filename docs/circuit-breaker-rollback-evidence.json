@@ -1,0 +1,15 @@
+{
+    "Service": "group1a-svc",
+    "Desired": 2,
+    "Running": 2,
+    "Pending": 0,
+    "TaskDefinition": "arn:aws:ecs:eu-west-1:533595510871:task-definition/group1a-task-tracker:19",
+    "Deployments": [
+        {
+            "Status": "PRIMARY",
+            "TaskDefinition": "arn:aws:ecs:eu-west-1:533595510871:task-definition/group1a-task-tracker:19",
+            "RolloutState": "COMPLETED",
+            "Failed": 0
+        }
+    ]
+}
