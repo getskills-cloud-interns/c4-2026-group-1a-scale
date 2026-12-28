@@ -17,7 +17,7 @@ counts on the Application Load Balancer metrics.
 Demonstrate ECS automatically scaling from two
 tasks to four tasks in response to incoming traffic.
 
-## Demo 4 – Self-Healing
+## Demo 4 – Self-Healings
 Use aws ecs stop-task to terminate one running task.
 Show that the application remains accessible and ECS
 automatically launches a replacement.
